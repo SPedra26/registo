@@ -1,7 +1,7 @@
 {
   "name": "Tempo de Heitor",
   "short_name": "Heitor",
-  "description": "Registo do tempo de uso da ortótese",
+  "description": "Registo do tempo de uso do Heitor",
   "lang": "pt-PT",
   "start_url": "./",
   "scope": "./",

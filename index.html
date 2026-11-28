@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Registo da ortótese</title>
+<title>Tempo de Heitor</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -88,7 +88,7 @@ function notes(n,a,ms,g){
   if(need>left)out.push(["bad","Hoje já não dá para cumprir a meta de "+S.goal+"h: faltam "+hm(need)+" e só restam "+hm(left)+" do dia."]);
   else if(need>=left*0.9)out.push(["","Meta em risco: faltam "+hm(need)+" e restam "+hm(left)+" do dia."+(a?"":" Pôr o Heitor agora ajuda.")]);
   if(!a&&S.sessions.length){const last=Math.max(...S.sessions.map(x=>x.end||0)),away=n-last;
-    if(last&&away>=S.away*HR)out.push(["","O Heitor está sem ortótese há "+hm(away)+"."])}
+    if(last&&away>=S.away*HR)out.push(["","Estás sem Heitor há "+hm(away)+"."])}
   return out.map(o=>`<div class="note ${o[0]}" role="status">${o[1]}</div>`).join("");
 }
 function vToday(){
@@ -133,7 +133,7 @@ function vCfg(){
   return `<h1>Ajustes</h1>${ok?"":'<div class="warn">Este browser não permite guardar dados. Copia o backup com frequência para não perderes o registo.</div>'}
   <div class="card"><label for="goal" style="margin-top:0">Meta diária (horas)</label><input id="goal" type="number" inputmode="decimal" min="1" max="24" step="0.5" value="${S.goal}">
   <p class="mute">Pergunta ao teu médico qual é a meta prescrita.</p>
-  <label for="away">Avisar quando estiver sem a ortótese há mais de (horas)</label><input id="away" type="number" inputmode="decimal" min="0.5" max="12" step="0.5" value="${S.away}"></div>
+  <label for="away">Avisar quando estiveres sem Heitor há mais de (horas)</label><input id="away" type="number" inputmode="decimal" min="0.5" max="12" step="0.5" value="${S.away}"></div>
   <div class="card"><h2>Backup e relatório</h2><p class="mute">Os dados ficam guardados neste telemóvel. Copia o backup e guarda-o numa nota, email ou ficheiro. Para restaurar, cola-o na caixa e carrega em importar.</p>
   <div class="btns"><button class="sm" data-act="bk">Gerar backup</button><button class="sm" data-act="csv">Gerar relatório para o médico</button></div>
   <label for="box">Texto</label><textarea id="box" spellcheck="false">${esc(box)}</textarea>
