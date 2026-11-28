@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registo da ortótese</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#E8749A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Heitor">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF5F8;--card:#fff;--ink:#3A1A26;--mute:#7C5A67;--line:#F3D9E1;--accent:#E8749A;--acc-ink:#B2305E;--on:#3A1A26;--ok:#2F8F5B;--part:#D99A2B;--miss:#7A4FA3;--track:#FBE4EB;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22141A;--card:#2E1C24;--ink:#FBEAF0;--mute:#C9A3B1;--line:#47293A;--accent:#F4A3BD;--acc-ink:#F4A3BD;--on:#2A1019;--ok:#5CC08A;--part:#E3B04F;--miss:#B79BEB;--track:#3D2531;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#22141A;--card:#2E1C24;--ink:#FBEAF0;--mute:#C9A3B1;--line:#47293A;--accent:#F4A3BD;--acc-ink:#F4A3BD;--on:#2A1019;--ok:#5CC08A;--part:#E3B04F;--miss:#B79BEB;--track:#3D2531;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+main{max-width:520px;margin:0 auto;padding:20px 18px}
+h1{font-size:1.3rem;font-weight:800;margin:0 0 8px;text-transform:capitalize}
+h2{font-size:1.05rem;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.mute{color:var(--mute);font-size:.92rem}
+.ring{position:relative;width:min(76vw,270px);aspect-ratio:1;margin:12px auto 0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.big{font-size:2.5rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc-ink);outline-offset:2px}
+.btn{display:block;width:100%;margin-top:18px;padding:18px;border-radius:16px;border:2px solid var(--accent);font-size:1.15rem;font-weight:800}
+.btn.on{background:var(--accent);color:var(--on)}.btn.off{background:transparent;color:var(--acc-ink);border-color:var(--acc-ink)}
+.sm{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.sm.pri{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.stats{display:flex;gap:18px}.stats b{display:block;font-size:1.3rem}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:16px 8px;border:0;background:none;font-weight:600;color:var(--mute)}
+nav button[aria-current="page"]{color:var(--acc-ink);box-shadow:inset 0 3px 0 var(--acc-ink)}
+.head{display:flex;align-items:center;justify-content:space-between;text-transform:capitalize;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.grid span{text-align:center;font-size:.8rem;color:var(--mute)}
+.day{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.day.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.day.part{background:var(--part);color:#1b1b1b;border-color:var(--part)}.day.miss{background:var(--miss);color:#fff;border-color:var(--miss)}
+.day.today{outline:2px solid var(--ink);outline-offset:1px}.day.sel{box-shadow:0 0 0 3px var(--acc-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+label{display:block;font-weight:600;margin-top:12px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:4px}
+textarea{min-height:130px;font-size:.8rem;font-family:ui-monospace,Menlo,monospace}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.warn{background:var(--part);color:#1b1b1b;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.92rem}
+.err{color:var(--miss);font-weight:600;margin-top:8px;min-height:1.2em}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"><button data-tab="hoje">Hoje</button><button data-tab="hist">Histórico</button><button data-tab="cfg">Ajustes</button></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script>
+const KEY="ortotese-v1",HR=3600000;
+let S={sessions:[],goal:14,v:2},ok=true,tab="hoje",cal=new Date(),sel=new Date(),ed=null,box="",msg="",armed={};
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
+const valid=s=>s&&typeof s.start==="number"&&(s.end===null||(typeof s.end==="number"&&s.end>s.start));
+function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);S.sessions=(d.sessions||[]).filter(valid);S.goal=d.v===2?Math.min(24,Math.max(1,+d.goal||14)):14}}catch(e){ok=false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}}
+const hm=ms=>{const m=Math.round(ms/60000);return Math.floor(m/60)+"h "+pad(m%60)+"m"};
+const clock=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(s%60)};
+const tm=t=>{const d=new Date(t);return pad(d.getHours())+":"+pad(d.getMinutes())};
+const dm=t=>{const d=new Date(t);return pad(d.getDate())+"/"+pad(d.getMonth()+1)};
+const sod=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const same=(a,b)=>sod(a).getTime()===sod(b).getTime();
+const active=()=>S.sessions.find(s=>s.end===null);
+const toL=t=>{const d=new Date(t);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function dayMs(d){const a=sod(d).getTime(),b=addD(d,1).getTime(),n=Date.now();let t=0;for(const s of S.sessions){const o=Math.min(s.end??n,b)-Math.max(s.start,a);if(o>0)t+=o}return t}
+
+function vToday(){
+  const n=new Date(),a=active(),ms=dayMs(n),g=S.goal*HR,p=Math.min(1,ms/g),C=552.9;
+  const days=[...Array(7)].map((_,i)=>addD(n,i-6)),v=days.map(dayMs);
+  const avg=v.reduce((x,y)=>x+y,0)/7,met=v.filter(x=>x>=g).length,mx=Math.max(g,...v)*1.1;
+  let bars="";v.forEach((x,i)=>{const h=110*x/mx,c=x>=g?"var(--ok)":i===6?"var(--accent)":x>=.75*g?"var(--part)":"var(--miss)";
+    bars+=`<rect x="${16+i*44}" y="${120-h}" width="30" height="${h}" rx="5" fill="${c}"/><text x="${31+i*44}" y="140" text-anchor="middle" font-size="11" fill="var(--mute)">${days[i].toLocaleDateString("pt-PT",{weekday:"short"}).replace(".","")}</text>`});
+  const gy=120-110*g/mx;
+  return `<h1>${n.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"})}</h1>
+  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--track)" stroke-width="14"/><circle cx="100" cy="100" r="88" fill="none" stroke="${p>=1?"var(--ok)":"var(--accent)"}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>
+  <div class="c"><div class="mute">${a?"Tempo de Heitor em curso":"Total de hoje"}</div><div class="big">${a?clock(n-a.start):hm(ms)}</div><div class="mute">${p>=1?"Meta cumprida":"Faltam "+hm(g-ms)}</div></div></div>
+  <p class="mute" style="text-align:center;margin:10px 0 0">${a?"Heitor desde as "+tm(a.start)+". ":""}Hoje: ${hm(ms)} de ${S.goal}h</p>
+  <button class="btn ${a?"off":"on"}" data-act="toggle">${a?"Tirei o Heitor":"Pus o Heitor"}</button>
+  <div class="card"><h2>Últimos 7 dias</h2>
+  <svg viewBox="0 0 320 148" width="100%" role="img" aria-label="Horas de uso por dia nos últimos 7 dias"><line x1="0" x2="320" y1="${gy}" y2="${gy}" stroke="var(--mute)" stroke-dasharray="4 4"/>${bars}</svg>
+  <p class="mute" style="margin:4px 0 12px">A linha tracejada marca a meta de ${S.goal}h.</p>
+  <div class="stats"><div><b>${hm(avg)}</b><span class="mute">média por dia</span></div><div><b>${met} de 7</b><span class="mute">dias na meta</span></div></div></div>`;
+}
+
+function vHist(){
+  const y=cal.getFullYear(),m=cal.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),n=new Date();
+  const t0=S.sessions.length?sod(new Date(Math.min(...S.sessions.map(s=>s.start)))).getTime():Infinity;
+  let cells=["S","T","Q","Q","S","S","D"].map(x=>`<span>${x}</span>`).join("");
+  for(let i=0;i<off;i++)cells+="<i></i>";
+  for(let d=1;d<=len;d++){const dt=new Date(y,m,d),isT=same(dt,n),fut=dt>n&&!isT,r=dayMs(dt)/(S.goal*HR);
+    let c="";if(!fut&&dt.getTime()>=t0)c=r>=1?"ok":isT?"":r>=.75?"part":"miss";
+    cells+=`<button class="day ${c}${isT?" today":""}${same(dt,sel)?" sel":""}" data-day="${y}-${m}-${d}" aria-label="${d} de ${dt.toLocaleDateString("pt-PT",{month:"long"})}, ${hm(dayMs(dt))}">${d}</button>`}
+  const a=sod(sel).getTime(),b=addD(sel,1).getTime();
+  const list=S.sessions.filter(s=>(s.end??Date.now())>a&&s.start<b).sort((x,z)=>x.start-z.start);
+  const f=t=>same(new Date(t),sel)?tm(t):dm(t)+" "+tm(t);
+  const rows=list.map(s=>`<div class="row"><div>${f(s.start)} até ${s.end?f(s.end):"agora"}<div class="mute">${hm((s.end??Date.now())-s.start)}</div></div><button class="sm" data-edit="${s.id}">Editar</button></div>`).join("");
+  const nextOff=y===n.getFullYear()&&m===n.getMonth();
+  return `<h1>Histórico</h1><div class="card"><div class="head"><button class="sm" data-act="prev" aria-label="Mês anterior">‹</button><span>${cal.toLocaleDateString("pt-PT",{month:"long",year:"numeric"})}</span><button class="sm" data-act="next" aria-label="Mês seguinte" ${nextOff?"disabled":""}>›</button></div>
+  <div class="grid">${cells}</div>
+  <div class="legend mute"><span><i style="background:var(--ok)"></i>Meta cumprida</span><span><i style="background:var(--part)"></i>75% ou mais</span><span><i style="background:var(--miss)"></i>Abaixo de 75%</span></div></div>
+  <div class="card"><h2>${sel.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"})}: ${hm(dayMs(sel))}</h2>${rows||'<p class="mute">Sem tempo de Heitor neste dia.</p>'}
+  <div class="btns"><button class="sm pri" data-act="add">Adicionar tempo de Heitor neste dia</button></div></div>`;
+}
+
+function vCfg(){
+  return `<h1>Ajustes</h1>${ok?"":'<div class="warn">Este browser não permite guardar dados. Copia o backup com frequência para não perderes o registo.</div>'}
+  <div class="card"><label for="goal" style="margin-top:0">Meta diária (horas)</label><input id="goal" type="number" inputmode="decimal" min="1" max="24" step="0.5" value="${S.goal}">
+  <p class="mute">Pergunta ao teu médico qual é a meta prescrita.</p></div>
+  <div class="card"><h2>Backup e relatório</h2><p class="mute">Os dados ficam guardados neste telemóvel. Copia o backup e guarda-o numa nota, email ou ficheiro. Para restaurar, cola-o na caixa e carrega em importar.</p>
+  <div class="btns"><button class="sm" data-act="bk">Gerar backup</button><button class="sm" data-act="csv">Gerar relatório para o médico</button></div>
+  <label for="box">Texto</label><textarea id="box" spellcheck="false">${esc(box)}</textarea>
+  <div class="btns"><button class="sm pri" data-act="copy">Copiar</button><button class="sm" data-act="imp">Importar da caixa</button></div>
+  <div class="err" role="status">${msg}</div></div>
+  <div class="card"><h2>Apagar tudo</h2><p class="mute">Remove todo o tempo de Heitor registado neste telemóvel.</p><button class="sm" data-act="wipe">Apagar registo</button></div>`;
+}
+
+function render(){
+  $("#app").innerHTML=(ok?"":tab!=="cfg"?'<div class="warn">Os dados não estão a ser guardados neste browser. Vê os Ajustes.</div>':"")+(tab==="hoje"?vToday():tab==="hist"?vHist():vCfg());
+  document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.tab===tab)||0);
+  document.querySelectorAll("nav button").forEach(b=>b.dataset.tab===tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+}
+const go=()=>{save();render()};
+function arm(k,t){if(armed[k]&&Date.now()-armed[k]<4000){armed[k]=0;return true}armed[k]=Date.now();msg=t;render();return false}
+
+function openEd(s,day){
+  ed={s,day};let st,en;
+  if(s){st=s.start;en=s.end}else{const e=Math.min(sod(day).getTime()+12*HR,Date.now()-60000);en=e;st=e-4*HR}
+  $("#sheet").innerHTML=`<h2>${s?"Editar tempo de Heitor":"Novo tempo de Heitor"}</h2><label for="fs" style="margin-top:0">Início</label><input id="fs" type="datetime-local" value="${toL(st)}">
+  ${en===null?'<p class="mute">Tempo de Heitor em curso. Toca em «Tirei o Heitor» para o terminar.</p>':`<label for="fe">Fim</label><input id="fe" type="datetime-local" value="${toL(en)}">`}
+  <div class="err" id="er" role="alert"></div><div class="btns"><button class="sm pri" data-act="sv">Guardar</button><button class="sm" data-act="cx">Cancelar</button>${s?'<button class="sm" data-act="del">Apagar</button>':""}</div>`;
+  $("#modal").classList.add("open");
+}
+function saveEd(){
+  const er=m=>{$("#er").textContent=m},st=new Date($("#fs").value).getTime(),s=ed.s;
+  const en=s&&s.end===null?null:new Date($("#fe").value).getTime();
+  if(isNaN(st)||(en!==null&&isNaN(en)))return er("Preenche o início e o fim.");
+  if(en!==null&&en<=st)return er("O fim tem de ser depois do início.");
+  if(st>Date.now()||(en!==null&&en>Date.now()))return er("O tempo não pode estar no futuro.");
+  if(S.sessions.some(x=>x!==s&&st<(x.end??Infinity)&&(en??Infinity)>x.start))return er("Este tempo sobrepõe-se a outro.");
+  if(s){s.start=st;s.end=en}else S.sessions.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),start:st,end:en});
+  closeEd();go();
+}
+const closeEd=()=>{$("#modal").classList.remove("open");ed=null};
+
+function csvText(){
+  if(!S.sessions.length)return "";
+  const rows=["data;horas;meta_horas;meta_cumprida"];
+  for(let d=sod(new Date(Math.min(...S.sessions.map(s=>s.start))));d<=new Date();d=addD(d,1)){const ms=dayMs(d);
+    rows.push([pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear(),(ms/HR).toFixed(1).replace(".",","),S.goal,ms>=S.goal*HR?"sim":"não"].join(";"))}
+  return rows.join("\n");
+}
+function importBox(){
+  try{const d=JSON.parse(box),l=(d.sessions||[]).filter(valid);
+    if(!l.length)throw 0;
+    if(!arm("imp","Isto substitui o registo atual. Toca de novo em importar para confirmar."))return;
+    S.sessions=l;S.goal=Math.min(24,Math.max(1,+d.goal||S.goal));msg="Importados "+l.length+" registos.";go();
+  }catch(e){msg="Não foi possível ler o backup. Cola o texto completo gerado por esta página.";render()}
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;msg="";render();return}
+  if(t.dataset.day){const[y,m,d]=t.dataset.day.split("-").map(Number);sel=new Date(y,m,d);render();return}
+  if(t.dataset.edit){openEd(S.sessions.find(s=>s.id===t.dataset.edit));return}
+  switch(t.dataset.act){
+    case"toggle":{const a=active();if(a)a.end=Math.max(Date.now(),a.start+1000);else S.sessions.push({id:Date.now().toString(36),start:Date.now(),end:null});go();break}
+    case"prev":cal=new Date(cal.getFullYear(),cal.getMonth()-1,1);render();break;
+    case"next":cal=new Date(cal.getFullYear(),cal.getMonth()+1,1);render();break;
+    case"add":openEd(null,sel);break;
+    case"sv":saveEd();break;
+    case"cx":closeEd();break;
+    case"del":if(ed&&ed.s){S.sessions=S.sessions.filter(x=>x!==ed.s);closeEd();go()}break;
+    case"bk":box=JSON.stringify({app:"ortotese",version:1,goal:S.goal,sessions:S.sessions},null,1);msg="";render();break;
+    case"csv":box=csvText();msg=box?"":"Ainda não há tempo de Heitor registado.";render();break;
+    case"copy":{const b=$("#box");if(!b.value){msg="Gera primeiro o backup ou o relatório.";render();break}
+      const fb=()=>{b.select();try{document.execCommand("copy");msg="Copiado."}catch(x){msg="Seleciona o texto e copia manualmente."}render()};
+      navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(b.value).then(()=>{msg="Copiado.";render()}).catch(fb):fb();break}
+    case"imp":importBox();break;
+    case"wipe":if(arm("wipe","Toca de novo em apagar registo para confirmar.")){S.sessions=[];msg="Registo apagado.";go()}break;
+  }
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="box")box=e.target.value;
+  if(e.target.id==="goal"){const g=parseFloat(e.target.value);if(g>=1&&g<=24){S.goal=g;save()}}
+});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeEd()});
+load();render();
+setInterval(()=>{if(tab==="hoje"&&!$("#modal").classList.contains("open"))render()},1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tab==="hoje")render()});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
